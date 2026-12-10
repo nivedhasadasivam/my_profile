@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electricity Bill Estimator</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 350px; margin: 40px auto; padding: 0 16px; }
+    input, button { width: 100%; box-sizing: border-box; padding: 10px; margin-bottom: 10px; }
+    button { background: #1f4e79; color: white; border: none; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Bill Estimator</h1>
+
+  <input type="text" id="name" placeholder="Appliance name">
+  <input type="number" id="watts" placeholder="Power (watts)">
+  <input type="number" id="hours" placeholder="Hours per day">
+  <input type="number" id="rate" placeholder="Rate per unit (₹)">
+  <button onclick="addAppliance()">Add appliance</button>
+  <button onclick="clearAll()">Clear All</button>
+  <ul id="list"></ul>
+  <h3 id="result"></h3>
+
+  <script>
+    let total = 0;   // units per day
+
+    function addAppliance() {
+      let name = document.getElementById("name").value;
+      let watts = Number(document.getElementById("watts").value);
+      let hours = Number(document.getElementById("hours").value);
+      let rate = Number(document.getElementById("rate").value);
+
+      if (name === "" || watts <= 0 || hours <= 0 || hours > 24 || rate <= 0) {
+        document.getElementById("result").textContent = "Please enter valid values";
+        return;
+      }
+
+      let units = watts * hours / 1000;
+      total = total + units;
+
+      let item = document.createElement("li");
+      item.textContent = name + ": " + units.toFixed(2) + " units/day";
+      document.getElementById("list").appendChild(item);
+
+      let monthly = total * 30;
+      document.getElementById("result").textContent =
+        "Monthly: " + monthly.toFixed(2) + " units, about ₹" + (monthly * rate).toFixed(2);
+    }
+	function clearAll() {
+      total = 0;
+      document.getElementById("list").textContent = "";
+      document.getElementById("result").textContent = "All cleared";
+    }
+  </script>
+</body>
+</html>
