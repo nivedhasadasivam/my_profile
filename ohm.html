@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ohm's Law Calculator</title>
+  <style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f2f4f8;
+    max-width: 350px;
+    margin: 40px auto;
+    padding: 0 16px;
+    text-align: center;
+  }
+  input, button {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+  button {
+    background: #1f4e79;
+    color: white;
+    cursor: pointer;
+  }
+  #result {
+    font-size: 20px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <h1>Ohm's Law Calculator</h1>
+
+  <input type="number" id="current" placeholder="Current (A)">
+  <input type="number" id="resistance" placeholder="Resistance (Ω)">
+  <input type="number" id="voltage" placeholder="Voltage (V)">
+  <button onclick="findVoltage()">Find Voltage</button>
+  <button onclick="findCurrent()">Find Current</button>
+  <button onclick="findResistance()">Find Resistance</button>
+  <p id="result"></p>
+
+  <script>
+  function findVoltage() {
+    let i = Number(document.getElementById("current").value);
+    let r = Number(document.getElementById("resistance").value);
+    let v = i * r;
+    document.getElementById("result").textContent = "Voltage: " + v + " V";
+  }
+
+  function findCurrent() {
+    let v = Number(document.getElementById("voltage").value);
+    let r = Number(document.getElementById("resistance").value);
+
+    if (r === 0) {
+      document.getElementById("result").textContent = "Resistance cannot be zero";
+    } else {
+      let i = v / r;
+      document.getElementById("result").textContent = "Current: " + i + " A";
+    }
+  }
+  function findResistance() {
+      let v = Number(document.getElementById("voltage").value);
+      let i = Number(document.getElementById("current").value);
+
+      if (i === 0) {
+        document.getElementById("result").textContent = "Current cannot be zero";
+      } else {
+        let r = v / i;
+        document.getElementById("result").textContent = "Resistance: " + r + " Ω";
+		}
+	}
+</script>
+</body>
+</html>
