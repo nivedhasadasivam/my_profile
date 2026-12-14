@@ -56,6 +56,12 @@
 
     let i = Number(currentValue);
     let r = Number(resistanceValue);
+
+    if (r < 0) {
+      document.getElementById("result").textContent = "Resistance cannot be negative";
+      return;
+    }
+
     let v = i * r;
     document.getElementById("result").textContent = "Voltage: " + v + " V";
   }
@@ -71,6 +77,11 @@
 
     let v = Number(voltageValue);
     let r = Number(resistanceValue);
+
+    if (r < 0) {
+      document.getElementById("result").textContent = "Resistance cannot be negative";
+      return;
+    }
 
     if (r === 0) {
       document.getElementById("result").textContent = "Resistance cannot be zero";
