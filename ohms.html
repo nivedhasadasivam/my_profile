@@ -41,19 +41,36 @@
   <button onclick="findVoltage()">Find Voltage</button>
   <button onclick="findCurrent()">Find Current</button>
   <button onclick="findResistance()">Find Resistance</button>
+  <button onclick="resetForm()">Reset</button>
   <p id="result"></p>
 
   <script>
   function findVoltage() {
-    let i = Number(document.getElementById("current").value);
-    let r = Number(document.getElementById("resistance").value);
+    let currentValue = document.getElementById("current").value;
+    let resistanceValue = document.getElementById("resistance").value;
+
+    if (currentValue === "" || resistanceValue === "") {
+      document.getElementById("result").textContent = "Please enter both values";
+      return;
+    }
+
+    let i = Number(currentValue);
+    let r = Number(resistanceValue);
     let v = i * r;
     document.getElementById("result").textContent = "Voltage: " + v + " V";
   }
 
   function findCurrent() {
-    let v = Number(document.getElementById("voltage").value);
-    let r = Number(document.getElementById("resistance").value);
+    let voltageValue = document.getElementById("voltage").value;
+    let resistanceValue = document.getElementById("resistance").value;
+
+    if (voltageValue === "" || resistanceValue === "") {
+      document.getElementById("result").textContent = "Please enter both values";
+      return;
+    }
+
+    let v = Number(voltageValue);
+    let r = Number(resistanceValue);
 
     if (r === 0) {
       document.getElementById("result").textContent = "Resistance cannot be zero";
@@ -62,17 +79,33 @@
       document.getElementById("result").textContent = "Current: " + i + " A";
     }
   }
-  function findResistance() {
-      let v = Number(document.getElementById("voltage").value);
-      let i = Number(document.getElementById("current").value);
 
-      if (i === 0) {
-        document.getElementById("result").textContent = "Current cannot be zero";
-      } else {
-        let r = v / i;
-        document.getElementById("result").textContent = "Resistance: " + r + " Ω";
-		}
-	}
+  function findResistance() {
+    let voltageValue = document.getElementById("voltage").value;
+    let currentValue = document.getElementById("current").value;
+
+    if (voltageValue === "" || currentValue === "") {
+      document.getElementById("result").textContent = "Please enter both values";
+      return;
+    }
+
+    let v = Number(voltageValue);
+    let i = Number(currentValue);
+
+    if (i === 0) {
+      document.getElementById("result").textContent = "Current cannot be zero";
+    } else {
+      let r = v / i;
+      document.getElementById("result").textContent = "Resistance: " + r + " Ω";
+    }
+  }
+
+  function resetForm() {
+    document.getElementById("current").value = "";
+    document.getElementById("resistance").value = "";
+    document.getElementById("voltage").value = "";
+    document.getElementById("result").textContent = "";
+  }
 </script>
 </body>
 </html>
